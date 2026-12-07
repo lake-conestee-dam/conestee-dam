@@ -403,6 +403,10 @@
 			{/snippet}
 
 			<p>Cattle in pastures died from drinking water from the Reedy River.</p>
+			<enhanced:img
+				src="../story/pollution/timeline-photos/cowsdrinking.webp"
+				alt="Cattle drinking from river"
+			/>
 		</Timeline.Entry>
 
 		<Timeline.Entry date={1919}>
