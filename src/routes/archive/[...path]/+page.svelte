@@ -26,7 +26,7 @@
 	{#if unsupported}
 		<p>
 			Your browser cannot load the archive here.
-			<a href="https://shi-institute.github.io/conestee-dam-archive/">Open the archive directly</a>.
+			<a href="https://lake-conestee-dam.github.io/conestee-dam-archive/">Open the archive directly</a>.
 		</p>
 	{:else}
 		<p>Loading the archive…</p>

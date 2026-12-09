@@ -9,7 +9,7 @@ const sw = self as unknown as ServiceWorkerGlobalScope;
 
 // requests under this path are proxied to the archive of the original site
 const ARCHIVE_PREFIX = resolve('archive');
-const ARCHIVE_ORIGIN = 'https://shi-institute.github.io/conestee-dam-archive';
+const ARCHIVE_ORIGIN = 'https://lake-conestee-dam.github.io/conestee-dam-archive';
 
 // take control of open pages immediately so the archive route can reload into the proxy
 sw.addEventListener('install', () => sw.skipWaiting());
