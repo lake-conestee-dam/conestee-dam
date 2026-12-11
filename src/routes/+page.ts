@@ -1,18 +1,22 @@
-import { browser } from '$app/env';
+import { building } from '$app/env';
 import { resolve } from '$app/paths';
 import { redirect } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 
-// Kiosk QR codes link to the home page as /?qr=N. Send each to its corresponding page.
+/**
+ * Maps QR code identifiers to their corresponding page routes.
+ * These QR code identifiers are used in the physical kiosks located near Lake Conestee Dam.
+ * **The QR codes SHOULD NOT be modified.**
+ */
 const qrDestinations: Record<string, string> = {
-	// qr=1 → home page (no redirect needed).
-	'2': resolve('/timeline'),
-	'3': resolve('/story/pollution')
+	'1': resolve(''),
+	'2': resolve('timeline/'),
+	'3': resolve('story/pollution/')
 };
 
 export const load: PageLoad = ({ url }) => {
 	// During the build there is no visitor, so skip it (and avoid the prerender error).
-	if (!browser) return;
+	if (building) return;
 
 	const qr = url.searchParams.get('qr');
 	const destination = qr ? qrDestinations[qr] : undefined;
