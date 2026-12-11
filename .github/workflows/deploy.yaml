@@ -40,11 +40,3 @@ jobs:
           target-branch: gh-pages
           branch-per-commit: false
           pr-per-commit: false
-
-      - name: Deploy commit preview
-        uses: rajyan/preview-pages@v1
-        with:
-          source-dir: build
-          target-branch: gh-pages
-          branch-per-commit: true
-          pr-per-commit: true
