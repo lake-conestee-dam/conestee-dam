@@ -36,14 +36,29 @@ sw.addEventListener('fetch', (event) => {
 	}
 
 	event.respondWith(
-		fetch(upstream, { mode: 'cors', credentials: 'omit' }).then(
-			// rebuild the response: browsers reject navigations answered with a redirected response
-			(res) =>
-				new Response(res.body, {
-					status: res.status,
-					statusText: res.statusText,
-					headers: res.headers
-				})
-		)
+		fetch(upstream, { mode: 'cors', credentials: 'omit' }).then(async (res) => {
+			const init = {
+				status: res.status,
+				statusText: res.statusText,
+				headers: new Headers(res.headers)
+			};
+			if (!res.headers.get('content-type')?.includes('text/html')) {
+				return new Response(res.body, init);
+			}
+
+			// the archive's CSP meta tag only allows same-origin media,
+			// but media is served from the archive's origin, so we must modify the CSP to allow it
+			init.headers.delete('content-length');
+			return new Response(allowUpstreamMedia(await res.text()), init);
+		})
 	);
 });
+
+const ARCHIVE_HOST = new URL(ARCHIVE_ORIGIN).origin;
+
+/** Adds the archive's origin to `media-src` in any Content-Security-Policy meta tag. */
+function allowUpstreamMedia(html: string) {
+	return html.replace(/(<meta[^>]+http-equiv=["']?Content-Security-Policy["']?[^>]*>)/gi, (tag) =>
+		tag.replace(/media-src\s/i, `media-src ${ARCHIVE_HOST} `)
+	);
+}
