@@ -16,10 +16,6 @@ sw.addEventListener('install', () => sw.skipWaiting());
 sw.addEventListener('activate', (event) => event.waitUntil(sw.clients.claim()));
 
 sw.addEventListener('fetch', (event) => {
-	// TODO: get rid of this line, which makes the service worker do nothing
-	return;
-
-
 	const url = new URL(event.request.url);
 	if (url.origin !== sw.location.origin) return;
 	if (url.pathname !== ARCHIVE_PREFIX && !url.pathname.startsWith(`${ARCHIVE_PREFIX}/`)) return;
@@ -42,7 +38,12 @@ sw.addEventListener('fetch', (event) => {
 	event.respondWith(
 		fetch(upstream, { mode: 'cors', credentials: 'omit' }).then(
 			// rebuild the response: browsers reject navigations answered with a redirected response
-			(res) => new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers })
+			(res) =>
+				new Response(res.body, {
+					status: res.status,
+					statusText: res.statusText,
+					headers: res.headers
+				})
 		)
 	);
 });
